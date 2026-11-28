@@ -19,3 +19,8 @@ class ExchangeTest(unittest.TestCase):
         self.assertEqual(d["frames"][2][0], d["frames"][3][0])
         self.assertNotEqual(d["frames"][2][1], d["frames"][3][1])
         self.assertEqual(d["stream_length"], len(d["signal"]))
+        first, gap, zero, late = d["bands"]
+        self.assertEqual(gap["k"], late["k"])
+        self.assertEqual(first["k"][1], gap["k"][0])
+        self.assertTrue(zero["zero"])
+        self.assertLessEqual(max(map(abs,late["values"])),gap["abs_bound"])

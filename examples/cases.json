@@ -145,5 +145,52 @@
   "limits": {
     "active_frames": 4,
     "atol": 1e-09
-  }
+  },
+  "bands": [
+    {
+      "frame": 2,
+      "k": [
+        0,
+        2
+      ],
+      "values": [
+        1,
+        0
+      ]
+    },
+    {
+      "frame": 2,
+      "k": [
+        2,
+        4
+      ],
+      "abs_bound": 0.35
+    },
+    {
+      "frame": 1,
+      "k": [
+        0,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "frame": 2,
+      "k": [
+        2,
+        4
+      ],
+      "values": [
+        -0.25,
+        0
+      ]
+    }
+  ],
+  "preview_error_thresholds": [
+    0.015,
+    0.2
+  ],
+  "missing_frames": [
+    1
+  ]
 }
