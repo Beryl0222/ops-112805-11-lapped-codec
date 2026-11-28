@@ -31,3 +31,13 @@ class ExchangeTest(unittest.TestCase):
         self.assertNotEqual(header[2], d["frames"][2][1])
         self.assertEqual(d["deliveries"]["lost"][1], ["permanent_missing", 1])
         self.assertEqual(d["schedule"][-1][0] * d["hop"], d["stream_length"])
+        events = d["deliveries"]["mixed"]
+        wrong = d["frames"][events[3][1]]
+        fix = d["frames"][events[7][1]]
+        later = d["frames"][events[-2][1]]
+        self.assertEqual(wrong[0], fix[0])
+        self.assertNotEqual(wrong[1], fix[1])
+        self.assertEqual(fix[:3], later[:3])
+        self.assertNotEqual(fix[3], later[3])
+        self.assertEqual(events[-1], events[-3])
+        self.assertLess(events.index(["replace_frame", 3]), events.index(["band", 3]))
