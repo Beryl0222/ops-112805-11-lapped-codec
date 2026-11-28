@@ -1,0 +1,21 @@
+"""保存在交换资料中的输入关系。"""
+
+import json
+from pathlib import Path
+import unittest
+
+import numpy as np
+
+
+SAMPLE = Path(__file__).resolve().parents[1] / "examples" / "cases.json"
+
+
+class ExchangeTest(unittest.TestCase):
+    def test_sample_contract(self):
+        d = json.loads(SAMPLE.read_text(encoding="utf-8"))
+        for v in d["seams"].values():
+            self.assertEqual(len(v), d["hop"])
+            np.testing.assert_allclose(np.asarray(v)**2 + np.asarray(v[::-1])**2, 1)
+        self.assertEqual(d["frames"][2][0], d["frames"][3][0])
+        self.assertNotEqual(d["frames"][2][1], d["frames"][3][1])
+        self.assertEqual(d["stream_length"], len(d["signal"]))
