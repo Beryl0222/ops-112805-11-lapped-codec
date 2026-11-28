@@ -24,3 +24,10 @@ class ExchangeTest(unittest.TestCase):
         self.assertEqual(first["k"][1], gap["k"][0])
         self.assertTrue(zero["zero"])
         self.assertLessEqual(max(map(abs,late["values"])),gap["abs_bound"])
+        mixed = d["deliveries"]["mixed"]
+        header = mixed[0][1]
+        self.assertEqual(header[0], d["bands"][0]["frame"])
+        self.assertEqual(header[2], d["frames"][3][1])
+        self.assertNotEqual(header[2], d["frames"][2][1])
+        self.assertEqual(d["deliveries"]["lost"][1], ["permanent_missing", 1])
+        self.assertEqual(d["schedule"][-1][0] * d["hop"], d["stream_length"])
